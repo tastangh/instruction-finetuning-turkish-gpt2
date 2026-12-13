@@ -1,10 +1,4 @@
-peft
-trl
-openpyxl
-pandas
-torch
-transformers
-rouge-score
-nltk 
-sentence-transformers
-
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+pytest>=7.4

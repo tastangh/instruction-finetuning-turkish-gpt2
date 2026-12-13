@@ -1,0 +1,5 @@
+dataset,rows,prompt_mean_words,prompt_p95_words,response_mean_words,response_median_words,response_p95_words
+v1 (Human QA),16730,8.3,19,20.67,16,50
+v2 (merve/turkish_instructions),51563,8.4,14,37.18,27,102
+v3 (Combined v1+v2),68293,8.37,15,33.14,21,95
+test (Eval Set),50,12.68,22,12.6,11,25

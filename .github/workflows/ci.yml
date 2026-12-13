@@ -1,0 +1,46 @@
+name: Turkish GPT-2 SFT CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run unit tests
+        run: pytest -v
+
+      - name: Run CLI smoke tests
+        run: |
+          PYTHONPATH=src python -m turkish_gpt2_sft.cli --mode stats
+          PYTHONPATH=src python -m turkish_gpt2_sft.cli --mode lora-budget
+          PYTHONPATH=src python -m turkish_gpt2_sft.cli --mode preview-test
+
+      - name: Verify relative links in README.md
+        run: |
+          python - <<'EOF'
+          import os, re, sys
+          content = open("README.md", encoding="utf-8").read()
+          links = re.findall(r'!?\[[^\]]*\]\(([^)]+)\)', content)
+          broken = [t for t in links if not t.startswith(("http://", "https://", "#")) and not os.path.exists(t.split("#", 1)[0])]
+          if broken:
+              print("Broken links:", broken, file=sys.stderr)
+              sys.exit(1)
+          print(f"Verified {len(links)} link(s) in README.md.")
+          EOF
